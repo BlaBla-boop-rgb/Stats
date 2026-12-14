@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "playeroverview",
+	"version": "${version}",
+	"name": "Player Overview",
+	"description": "/overview <Spieler> öffnet ein GUI-Overlay mit allen Infos über einen Spieler.",
+	"authors": ["BlaBla-boop-rgb"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.overview.PlayerOverview"],
+		"client": ["dev.overview.client.PlayerOverviewClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
