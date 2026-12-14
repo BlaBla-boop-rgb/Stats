@@ -7,6 +7,19 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
+      - name: ordnerstruktur herstellen
+        run: |
+          mkdir -p gradle/wrapper src/main/java/dev/overview src/client/java/dev/overview/client src/main/resources
+          [ -f gradle-wrapper.jar ] && mv gradle-wrapper.jar gradle/wrapper/
+          [ -f gradle-wrapper.properties ] && mv gradle-wrapper.properties gradle/wrapper/
+          for f in OverviewData.java OverviewPayloads.java PlayerOverview.java; do
+            [ -f "$f" ] && mv "$f" src/main/java/dev/overview/
+          done
+          for f in ClientCollector.java OverviewScreen.java PlayerOverviewClient.java; do
+            [ -f "$f" ] && mv "$f" src/client/java/dev/overview/client/
+          done
+          [ -f fabric.mod.json ] && mv fabric.mod.json src/main/resources/
+          find . -path ./.git -prune -o -type f -print
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
